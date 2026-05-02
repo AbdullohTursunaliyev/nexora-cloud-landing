@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <title>Nexora Cloud SMM Brief</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #03090b;
+      --panel: #07161a;
+      --panel-soft: #0b2025;
+      --cyan: #68eaff;
+      --green: #88f0bf;
+      --amber: #ffd166;
+      --text: #f4fbff;
+      --muted: #aab9c0;
+      --line: rgba(104, 234, 255, 0.22);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .page {
+      position: relative;
+      display: grid;
+      gap: 22px;
+      width: 297mm;
+      height: 210mm;
+      padding: 18mm;
+      overflow: hidden;
+      page-break-after: always;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(104, 234, 255, 0.14), transparent 34%),
+        linear-gradient(90deg, rgba(104, 234, 255, 0.04) 1px, transparent 1px) 0 0 / 42px 42px,
+        linear-gradient(rgba(104, 234, 255, 0.035) 1px, transparent 1px) 0 0 / 42px 42px,
+        #03090b;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: auto -12% -38% auto;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 1px solid rgba(104, 234, 255, 0.22);
+      background: radial-gradient(circle, rgba(104, 234, 255, 0.14), transparent 62%);
+    }
+
+    .cover {
+      grid-template-columns: 0.85fr 1.15fr;
+      align-items: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 620px;
+      font-size: 58px;
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+    }
+
+    h2 {
+      max-width: 760px;
+      font-size: 40px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    h3 {
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.55;
+    }
+
+    .brand-mark {
+      width: 310px;
+      max-width: 100%;
+      filter: drop-shadow(0 28px 70px rgba(104, 234, 255, 0.28));
+    }
+
+    .cover-card {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 430px;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      background:
+        radial-gradient(circle, rgba(104, 234, 255, 0.18), transparent 62%),
+        linear-gradient(180deg, rgba(10, 29, 34, 0.9), rgba(4, 12, 15, 0.92));
+      box-shadow: 0 30px 100px rgba(0, 0, 0, 0.34);
+    }
+
+    .cover-card::after {
+      content: "NEXORA CLOUD";
+      position: absolute;
+      bottom: 34px;
+      color: rgba(244, 251, 255, 0.9);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.28em;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(104, 234, 255, 0.08);
+      color: #dffbff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .two-col {
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+    }
+
+    .screen {
+      position: relative;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      background: #061216;
+      box-shadow: 0 24px 90px rgba(0, 0, 0, 0.34);
+    }
+
+    .screen img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .screen.tall img {
+      height: 430px;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .screen.full img {
+      height: 500px;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      min-height: 126px;
+      padding: 18px;
+      border: 1px solid rgba(104, 234, 255, 0.16);
+      border-radius: 20px;
+      background: rgba(8, 22, 27, 0.82);
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text);
+      font-size: 18px;
+    }
+
+    .card span {
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .list li::before {
+      content: "✓";
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(136, 240, 191, 0.12);
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .plan {
+      display: grid;
+      gap: 16px;
+      padding: 20px;
+      border: 1px solid rgba(104, 234, 255, 0.18);
+      border-radius: 24px;
+      background: rgba(8, 22, 27, 0.84);
+    }
+
+    .plan.pro {
+      border-color: rgba(136, 240, 191, 0.38);
+      background: linear-gradient(180deg, rgba(136, 240, 191, 0.12), rgba(8, 22, 27, 0.86));
+    }
+
+    .plan.soon {
+      border-color: rgba(255, 209, 102, 0.4);
+      background: linear-gradient(180deg, rgba(255, 209, 102, 0.12), rgba(8, 22, 27, 0.86));
+    }
+
+    .price {
+      color: var(--text);
+      font-size: 32px;
+      font-weight: 950;
+      letter-spacing: -0.04em;
+    }
+
+    .caption {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .footer-note {
+      position: absolute;
+      left: 18mm;
+      right: 18mm;
+      bottom: 10mm;
+      display: flex;
+      justify-content: space-between;
+      color: rgba(170, 185, 192, 0.68);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div class="stack">
+      <p class="eyebrow">SMM Brief • Ichki foydalanish uchun</p>
+      <h1>Nexora Cloud haqida umumiy taqdimot</h1>
+      <p class="lead">Kompyuter klublari uchun billing, shell, operator panel, owner mobile app va Nexora AI yordamchisini bitta zamonaviy boshqaruv tizimiga jamlaydigan platforma.</p>
+      <div class="meta-row">
+        <span class="pill">SMM menejer uchun</span>
+        <span class="pill">25.04.2026</span>
+        <span class="pill">UZ kontent asosida</span>
+      </div>
+    </div>
+    <div class="cover-card">
+      <img class="brand-mark" src="../public/branding/nexora-cloud-logo.png" alt="Nexora Cloud">
+    </div>
+    <div class="footer-note"><span>Nexora Cloud</span><span>01 / 08</span></div>
+  </section>
+
+  <section class="page two-col">
+    <div class="stack">
+      <p class="eyebrow">Positioning</p>
+      <h2>Kompyuter klubini AI bilan boshqariladigan operatsion platformaga aylantiramiz.</h2>
+      <p class="lead">Nexora Cloud oddiy CRM yoki billing emas. U klub ichidagi real jarayonlarni birlashtiradi: sessiya, to‘lov, smena, shell banner, egaga KPI va AI tavsiya.</p>
+      <ul class="list">
+        <li>Operator ishini tezlashtiradi va xatolarni kamaytiradi.</li>
+        <li>Owner uchun telefon orqali tezkor nazorat beradi.</li>
+        <li>Shell bilan real vaqt aloqasi orqali lock screen va bannerlarni boshqaradi.</li>
+      </ul>
+    </div>
+    <div class="screen tall"><img src="screens/top.png" alt="Nexora landing hero"></div>
+    <div class="footer-note"><span>Asosiy g‘oya</span><span>02 / 08</span></div>
+  </section>
+
+  <section class="page two-col">
+    <div class="stack">
+      <p class="eyebrow">Platforma</p>
+      <h2>Operator, owner va shell bitta tizimda ishlaydi.</h2>
+      <div class="grid">
+        <div class="card"><strong>Operator</strong><span>Kompyuter holati, sessiya start/stop, mijoz, bron va to‘lovlar.</span></div>
+        <div class="card"><strong>Owner</strong><span>KPI, smena, trend va muhim ogohlantirishlar mobil ilovada.</span></div>
+        <div class="card"><strong>Shell</strong><span>Lock screen, banner, PC buyruqlari va agent manifesti.</span></div>
+      </div>
+      <p class="lead">Kontentda Nexora Cloud’ni “klub ichidagi barcha signal bitta markazda” degan g‘oya orqali tushuntirish tavsiya qilinadi.</p>
+    </div>
+    <div class="screen tall"><img src="screens/platform.png" alt="Platform section"></div>
+    <div class="footer-note"><span>Modullar</span><span>03 / 08</span></div>
+  </section>
+
+  <section class="page">
+    <div class="stack">
+      <p class="eyebrow">Asosiy imkoniyatlar</p>
+      <h2>SMM uchun aytiladigan eng kuchli product pointlar</h2>
+      <div class="grid">
+        <div class="card"><strong>Billing engine</strong><span>Sessiya va tarif oynalari aniq hisoblanadi, to‘lovlar izohli yuritiladi.</span></div>
+        <div class="card"><strong>Nexora AI</strong><span>Ovozli savol, tavsiya, xavfsiz action va owner/operatorga yordam.</span></div>
+        <div class="card"><strong>Shell banner</strong><span>Klub logosi bilan lock screen bannerlarini zona yoki barcha PC’larga tarqatish.</span></div>
+        <div class="card"><strong>Owner app</strong><span>Daromad, smena, alert va qisqa trendni telefondan ko‘rish.</span></div>
+        <div class="card"><strong>Dynamic pricing</strong><span>Zona, vaqt oynasi va kunlar bo‘yicha tarif mantiqiga tayyor arxitektura.</span></div>
+        <div class="card"><strong>Reports</strong><span>MRR, PC soni, tushum, smena va SaaS ko‘rsatkichlarini kuzatish.</span></div>
+      </div>
+    </div>
+    <div class="screen full"><img src="screens/nexora.png" alt="Nexora AI section"></div>
+    <div class="footer-note"><span>Feature highlights</span><span>04 / 08</span></div>
+  </section>
+
+  <section class="page two-col">
+    <div class="stack">
+      <p class="eyebrow">Nexora AI</p>
+      <h2>Faqat chat emas, klubni kuzatadigan yordamchi.</h2>
+      <p class="lead">Nexora AI operator va ownerga real vaziyatni tushuntiradi, foydali tavsiyalar beradi va xavfli buyruqlarni tasdiq bilan bajarishga tayyorlanadi.</p>
+      <ul class="list">
+        <li>“Bugungi holat qanday?” kabi savollarga javob beradi.</li>
+        <li>Bo‘sh PC, tushum, smena va zona holatidan signal chiqaradi.</li>
+        <li>Pro tarif uchun asosiy farqlantiruvchi kontent mavzusi.</li>
+      </ul>
+    </div>
+    <div class="screen tall"><img src="screens/nexora.png" alt="AI assistant visual"></div>
+    <div class="footer-note"><span>AI positioning</span><span>05 / 08</span></div>
+  </section>
+
+  <section class="page">
+    <div class="stack">
+      <p class="eyebrow">Tariflar</p>
+      <h2>Landingda ko‘rsatiladigan narxlar va farqlar</h2>
+      <div class="plans">
+        <div class="plan">
+          <span class="pill">Basic</span>
+          <div class="price">20 000 UZS</div>
+          <p class="caption">1 ta kompyuter / oy. Operator paneli, billing, smena, hisobotlar, owner KPI va qo‘lda shell banner yuklash.</p>
+        </div>
+        <div class="plan pro">
+          <span class="pill">Pro</span>
+          <div class="price">35 000 UZS</div>
+          <p class="caption">1 ta kompyuter / oy. Basic ichidagi hammasi + Nexora AI, autopilot, AI banner/visual va AI tavsiyalar.</p>
+        </div>
+        <div class="plan soon">
+          <span class="pill">Growth • Yaqinda</span>
+          <div class="price">40 000 UZS</div>
+          <p class="caption">Monetizatsiya, mijozlar oqimi va klub ehtiyojlariga moslashadigan premium tizim.</p>
+        </div>
+      </div>
+    </div>
+    <div class="screen full"><img src="screens/pricing.png" alt="Pricing section"></div>
+    <div class="footer-note"><span>Pricing</span><span>06 / 08</span></div>
+  </section>
+
+  <section class="page two-col">
+    <div class="stack">
+      <p class="eyebrow">Lead funnel</p>
+      <h2>Landingdan kelgan so‘rovlar SaaS admin panelda lead sifatida yig‘iladi.</h2>
+      <p class="lead">SMM kampaniyalardan kelgan klub nomi, shahar, PC soni, tarif qiziqishi va aloqa ma’lumoti bazada saqlanadi. Admin panelda lead statusi yuritiladi: yangi, bog‘lanildi, klubga aylandi, arxiv.</p>
+      <ul class="list">
+        <li>CTA: “O‘rnatish so‘rovi qoldirish”.</li>
+        <li>Lead response: “Nexora Cloud jamoasi tez orada bog‘lanadi”.</li>
+        <li>Har bir kampaniya natijasini so‘rovlar orqali kuzatish mumkin.</li>
+      </ul>
+    </div>
+    <div class="screen tall"><img src="screens/install.png" alt="Install request section"></div>
+    <div class="footer-note"><span>Lead collection</span><span>07 / 08</span></div>
+  </section>
+
+  <section class="page">
+    <div class="stack">
+      <p class="eyebrow">SMM yo‘nalishlari</p>
+      <h2>Kontent strategiyasi uchun tezkor brief</h2>
+      <div class="content-grid">
+        <div class="card"><strong>Auditoriya</strong><span>Kompyuter klub egalari, adminlar, operatorlar, yangi klub ochmoqchi bo‘lgan tadbirkorlar.</span></div>
+        <div class="card"><strong>Tone of voice</strong><span>Texnologik, ishonchli, sodda tushuntiradigan, “klubingiz nazorat ostida” hissini beradigan.</span></div>
+        <div class="card"><strong>Post mavzulari</strong><span>AI yordamchi, aniq billing, owner mobile KPI, shell banner, smena nazorati, dynamic pricing.</span></div>
+        <div class="card"><strong>Reels g‘oyalari</strong><span>“Owner telefondan klubni ko‘radi”, “AI’dan bugungi holatni so‘rang”, “Kompyuterlarni bitta paneldan boshqaring”.</span></div>
+        <div class="card"><strong>CTA</strong><span>Demo so‘rash, o‘rnatish so‘rovi qoldirish, tariflarni ko‘rish, Pro imkoniyatlarini sinab ko‘rish.</span></div>
+        <div class="card"><strong>Hashtaglar</strong><span>#NexoraCloud #KompyuterKlub #GamingClub #Billing #NexoraAI #ShellBanner</span></div>
+      </div>
+    </div>
+    <p class="lead">SMMda asosiy va’da: “Nexora Cloud klub egasiga nazorat, operatorga tezlik, mijozga tartibli servis beradi.”</p>
+    <div class="footer-note"><span>Content brief</span><span>08 / 08</span></div>
+  </section>
+</body>
+</html>
